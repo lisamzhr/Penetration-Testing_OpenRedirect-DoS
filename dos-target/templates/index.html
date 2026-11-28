@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab Report System</title>
+  <style>
+    :root {
+      --pink: #ffabab;
+      --yellow: #fff3bf;
+      --white: #ffffff;
+      --text: #5c4a4a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 20%, var(--pink) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, var(--yellow) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, var(--pink) 0%, transparent 50%),
+        var(--white);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      max-width: 460px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 8px 32px rgba(255, 171, 171, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      text-align: center;
+    }
+    .avatars {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 243, 191, 0.6);
+      box-shadow: 0 4px 16px rgba(255, 171, 171, 0.4);
+    }
+    .avatar-placeholder {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 2px dashed var(--pink);
+      background: rgba(255, 243, 191, 0.5);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--text);
+      text-align: center;
+      padding: 4px;
+    }
+    h1 {
+      background: linear-gradient(90deg, #ff9a9a, #d9a441);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 8px 0 4px;
+      font-size: 25px;
+      font-weight: 700;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: #a68c8c;
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+    p.desc { font-size: 14px; opacity: 0.85; }
+    form { margin-top: 22px; }
+    label {
+      font-weight: 600;
+      font-size: 13px;
+      display: block;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+    input[type=number] {
+      padding: 12px 16px;
+      width: 100%;
+      border: 1px solid rgba(255, 171, 171, 0.5);
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(6px);
+      border-radius: 14px;
+      font-size: 15px;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+    input[type=number]:focus {
+      outline: none;
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(255, 171, 171, 0.25);
+    }
+    button {
+      padding: 13px 24px;
+      background: linear-gradient(135deg, var(--pink), #ffd6a5);
+      color: #6b4848;
+      border: none;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 14px rgba(255, 171, 171, 0.45);
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(255, 171, 171, 0.55);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 243, 191, 0.7);
+      backdrop-filter: blur(4px);
+      color: #a67c00;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">DOS LAB TARGET</div>
+    <div class="avatars">
+      <!-- Ganti src di bawah dengan foto kalian berdua.
+           Taruh file foto di folder static/ (misal static/orangA.jpg, static/orangB.jpg) -->
+      <img class="avatar" src="/static/orangA.jpg" alt="Foto A" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="avatar-placeholder" style="display:none;">Foto A</div>
+
+      <img class="avatar" src="/static/orangB.jpg" alt="Foto B" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="avatar-placeholder" style="display:none;">Foto B</div>
+    </div>
+    <h1>Lab Report System</h1>
+    <div class="subtitle">by Orang A &amp; Orang B</div>
+    <p class="desc">Hitung jumlah bilangan prima dari 2 sampai N.</p>
+    <form action="/report" method="get">
+      <label for="n">Masukkan N</label>
+      <input type="number" id="n" name="n" value="1000" required>
+      <button type="submit">Generate Report</button>
+    </form>
+  </div>
+</body>
+</html>

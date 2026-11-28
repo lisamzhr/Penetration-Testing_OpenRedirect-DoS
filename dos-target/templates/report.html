@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Report Result</title>
+  <style>
+    :root {
+      --pink: #ffabab;
+      --yellow: #fff3bf;
+      --white: #ffffff;
+      --text: #5c4a4a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 20%, var(--pink) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, var(--yellow) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, var(--pink) 0%, transparent 50%),
+        var(--white);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      max-width: 460px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 8px 32px rgba(255, 171, 171, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    h1 {
+      background: linear-gradient(90deg, #ff9a9a, #d9a441);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-top: 0;
+      text-align: center;
+      font-size: 24px;
+    }
+    .box {
+      background: rgba(255, 243, 191, 0.45);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      padding: 20px;
+      border-radius: 16px;
+      margin-top: 18px;
+      font-size: 14px;
+    }
+    .box p { margin: 7px 0; }
+    .box b { color: #d9728a; }
+    a {
+      display: block;
+      margin-top: 26px;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--pink), #ffd6a5);
+      color: #6b4848;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(255, 171, 171, 0.45);
+      transition: transform 0.15s;
+    }
+    a:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hasil Report</h1>
+    <div class="box">
+      <p><b>N:</b> {{ n }}</p>
+      <p><b>Jumlah bilangan prima ditemukan:</b> {{ count }}</p>
+      <p><b>Contoh 20 pertama:</b> {{ sample }}</p>
+      <p><b>Waktu komputasi:</b> {{ elapsed }} detik</p>
+    </div>
+    <a href="/">&larr; Kembali</a>
+  </div>
+</body>
+</html>
