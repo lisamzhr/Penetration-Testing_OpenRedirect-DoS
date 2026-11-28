@@ -11,7 +11,7 @@ Tugas kelompok Penetration Testing, 2 target terpisah:
   ```bash
   cd target-dos
   pip install -r requirements.txt
-  python app.py
+  python app.py ## atau app_fix.py, untuk yg sudah menggunakan rate limit
   ```
   Buka `http://127.0.0.1:5000`
 

@@ -1,0 +1,278 @@
+## hasil run python 
+(venv) C:\Users\khali\Semester-5\Kemjar\Praktikum\finpro\dos-target>python load_test.py
+==================================================
+1. BASELINE — response time home page (normal)
+==================================================
+  Request 1: 0.034 detik (status 200)
+  Request 2: 0.027 detik (status 200)
+  Request 3: 0.015 detik (status 200)
+
+==================================================
+2. MELANCARKAN SERANGAN — 6 request bersamaan ke /report?n=20000000
+==================================================
+
+3. MENGUKUR response time home page DI TENGAH SERANGAN:
+  Request korban 1: 0.943 detik (status 200)
+  Request korban 2: 0.718 detik (status 200)
+  Request korban 3: 0.866 detik (status 200)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=60)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=60)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=60)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=60)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=60)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=60)
+
+==================================================
+RINGKASAN
+==================================================
+Waktu masing-masing request serangan: [60.02, 60.01, 60.01, 60.01, 60.01, 60.03] detik
+Bandingkan waktu 'baseline' vs 'korban di tengah serangan' di atas.
+Jika waktu korban jauh lebih lambat (atau TIMEOUT), itu bukti DoS berhasil.
+(venv) C:\Users\khali\Semester-5\Kemjar\Praktikum\finpro\dos-target>ers\khali\Semester-5\Kemjar\Praktikum\finpro
+(venv) C:\Users\khali\Semester-5\Kemjar\Praktikum\finpro\dos-target>
+(venv) C:\Users\khali\Semester-5\Kemjar\Praktikum\finpro\dos-target>
+(venv) C:\Users\khali\Semester-5\Kemjar\Praktikum\finpro\dos-target>python load_test.py
+==================================================
+1. BASELINE — response time home page (normal)
+==================================================
+  Request 1: 0.013 detik (status 200)
+  Request 2: 0.024 detik (status 200)
+  Request 3: 0.016 detik (status 200)
+
+==================================================
+2. MELANCARKAN SERANGAN — 6 request bersamaan ke /report?n=20000000
+==================================================
+
+3. MENGUKUR response time home page DI TENGAH SERANGAN:
+  Request korban 1: 0.481 detik (status 200)
+  Request korban 2: 0.576 detik (status 200)
+  Request korban 3: 0.404 detik (status 200)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=60)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=60)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=60)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=60)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=60)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=60)
+
+==================================================
+RINGKASAN
+==================================================
+Waktu masing-masing request serangan: [60.02, 60.02, 60.02, 60.02, 60.01, 60.01] detik
+Bandingkan waktu 'baseline' vs 'korban di tengah serangan' di atas.
+Jika waktu korban jauh lebih lambat (atau TIMEOUT), itu bukti DoS berhasil.
+
+## hasil CPU
+
+PS C:\Users\khali> while ($true) { Get-Process python | Select-Object CPU, WorkingSet; Start-Sleep 1 }
+
+      CPU WorkingSet
+      --- ----------
+        0    4190208
+525.28125   49201152
+        0    4190208
+525.28125   49201152
+        0    4190208
+525.28125   49201152
+        0    4190208
+525.28125   49201152
+        0    4341760
+        0    4190208
+525.28125   49201152
+  0.21875   31367168
+        0    4345856
+        0    4190208
+...109375   51048448
+   0.3125   33951744
+        0    4345856
+        0    4190208
+...078125   53043200
+   0.3125   33959936
+        0    4345856
+        0    4190208
+      528   55447552
+   0.3125   33959936
+        0    4345856
+        0    4190208
+  528.875   57769984
+   0.3125   33959936
+        0    4345856
+        0    4190208
+   529.75   60080128
+   0.3125   33959936
+        0    4345856
+        0    4190208
+...640625   62955520
+   0.3125   33959936
+        0    4345856
+        0    4190208
+...640625   64868352
+   0.3125   33959936
+        0    4345856
+        0    4190208
+532.59375   67055616
+   0.3125   33959936
+        0    4345856
+        0    4190208
+...609375   69369856
+   0.3125   33959936
+        0    4345856
+        0    4190208
+534.59375   70180864
+   0.3125   33959936
+        0    4345856
+        0    4190208
+ 535.5625   72609792
+   0.3125   33959936
+        0    4345856
+        0    4190208
+536.53125   71933952
+   0.3125   33959936
+        0    4345856
+        0    4190208
+537.46875   74104832
+   0.3125   33959936
+        0    4345856
+        0    4190208
+538.46875   73142272
+   0.3125   33959936
+        0    4345856
+        0    4190208
+...453125   74584064
+   0.3125   33959936
+        0    4345856
+        0    4190208
+...421875   75886592
+   0.3125   33959936
+        0    4345856
+        0    4190208
+...359375   77213696
+   0.3125   33959936
+        0    4345856
+        0    4190208
+542.34375   78548992
+   0.3125   33959936
+        0    4345856
+        0    4190208
+...328125   79671296
+   0.3125   33959936
+        0    4345856
+        0    4190208
+544.28125   80859136
+   0.3125   33959936
+        0    4345856
+        0    4190208
+...296875   82022400
+   0.3125   33959936
+        0    4345856
+        0    4190208
+...203125   83300352
+   0.3125   33959936
+        0    4345856
+        0    4190208
+ 547.1875   84324352
+   0.3125   33959936
+        0    4345856
+        0    4190208
+...140625   85389312
+   0.3125   33959936
+        0    4345856
+        0    4190208
+...109375   86511616
+   0.3125   33959936
+        0    4345856
+        0    4190208
+...109375   87572480
+   0.3125   33959936
+        0    4345856
+        0    4190208
+...078125   88621056
+   0.3125   33959936
+        0    4345856
+        0    4190208
+552.03125   89649152
+   0.3125   33959936
+        0    4345856
+        0    4190208
+...046875   90648576
+   0.3125   33959936
+        0    4333568
+        0    4190208
+ 554.0625   91648000
+   0.3125   33959936
+        0    4333568
+        0    4190208
+ 555.0625   92635136
+   0.3125   33959936
+        0    4333568
+        0    4190208
+ 556.0625   93798400
+   0.3125   33959936
+        0    4333568
+        0    4190208
+557.03125   94670848
+   0.3125   33959936
+        0    4333568
+        0    4190208
+...984375   95621120
+   0.3125   33959936
+        0    4333568
+        0    4190208
+...984375   96501760
+   0.3125   33959936
+        0    4333568
+        0    4190208
+ 559.9375   97427456
+   0.3125   33959936
+        0    4333568
+        0    4190208
+560.90625   98607104
+   0.3125   33959936
+        0    4333568
+        0    4190208
+...890625   99463168
+   0.3125   33959936
+        0    4333568
+        0    4190208
+562.90625  100433920
+   0.3125   33959936
+        0    4333568
+        0    4190208
+...828125  101343232
+   0.3125   33959936
+        0    4333568
+        0    4190208
+
+## hasil log flask 
+127.0.0.1 - - [28/Nov/2026 13:43:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:43:40] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:43:41] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:43:41] "GET /static/orangA.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 13:43:42] "GET /static/orangB.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 13:43:42] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:43:45] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:43:46] "GET /static/orangA.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 13:43:46] "GET /static/orangB.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 13:43:51] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:43:52] "GET /static/orangA.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 13:43:52] "GET /static/orangB.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 13:43:58] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:43:59] "GET /static/orangA.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 13:43:59] "GET /static/orangB.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 13:44:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:44:34] "GET /static/orangA.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 13:44:34] "GET /static/orangB.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 13:44:50] "GET /report?n=1000 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:45:13] "GET /report?n=1000 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:45:24] "GET /report?n=10 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:45:34] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:45:34] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:45:36] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:45:43] "GET /report?n=10 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:45:45] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:45:47] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:45:48] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:45:52] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:45:53] "GET /static/orangA.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 13:45:54] "GET /static/orangB.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [28/Nov/2026 13:51:21] "GET /report?n=10000000 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 13:52:25] "GET /report?n=20000000 HTTP/1.1" 200 -
