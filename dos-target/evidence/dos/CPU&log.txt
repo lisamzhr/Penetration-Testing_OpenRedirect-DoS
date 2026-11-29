@@ -1,3 +1,6 @@
+## hasil akases web langsung
+
+
 ## hasil run python 
 (venv) C:\Users\khali\Semester-5\Kemjar\Praktikum\finpro\dos-target>python load_test.py
 ==================================================
@@ -276,3 +279,56 @@ PS C:\Users\khali> while ($true) { Get-Process python | Select-Object CPU, Worki
 127.0.0.1 - - [28/Nov/2026 13:45:54] "GET /static/orangB.jpg HTTP/1.1" 404 -
 127.0.0.1 - - [28/Nov/2026 13:51:21] "GET /report?n=10000000 HTTP/1.1" 200 -
 127.0.0.1 - - [28/Nov/2026 13:52:25] "GET /report?n=20000000 HTTP/1.1" 200 -
+
+## hasil tes log lebih bersar
+
+(venv) C:\Users\khali\Semester-5\Kemjar\Praktikum\finpro\dos-target>python big_load_test.py
+=======================================================
+1. BASELINE — response time home page (normal)
+=======================================================
+  Request 1: 0.050 detik (status 200)
+  Request 2: 0.007 detik (status 200)
+  Request 3: 0.018 detik (status 200)
+
+=======================================================
+2. MELANCARKAN SERANGAN — 20 request bersamaan ke /report?n=2000000
+=======================================================
+
+3. MENGUKUR response time home page DI TENGAH SERANGAN (timeout korban = 5 detik):
+  Request korban 1: 5.000 detik (status GAGAL (TIMEOUT))
+  Request korban 2: 5.000 detik (status GAGAL (TIMEOUT))
+  Request korban 3: 5.000 detik (status GAGAL (TIMEOUT))
+  Request korban 4: 2.152 detik (status 200)
+  Request korban 5: 5.202 detik (status 200)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+  [attack thread] error/timeout: HTTPConnectionPool(host='127.0.0.1', port=5000): Read timed out. (read timeout=90)
+
+=======================================================
+RINGKASAN
+=======================================================
+Baseline rata-rata      : 0.025 detik
+Korban rata-rata        : 4.471 detik
+Korban GAGAL total      : 3 dari 5 request
+Waktu tiap request attack: [90.03, 90.03, 90.02, 90.03, 90.02, 90.02, 90.03, 90.02, 90.02, 90.01, 90.01, 90.01, 90.02, 90.02, 90.02, 90.02, 90.02, 90.02, 90.01, 90.01] detik
+
+>> HASIL: DoS BERHASIL TOTAL — sebagian request korban gagal/timeout sepenuhnya.
+
+(venv) C:\Users\khali\Semester-5\Kemjar\Praktikum\finpro\dos-target>
